@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원준이 아이패드 펀딩</title>
+<meta name="description" content="자잘한 선물 사절! 만 원, 삼만 원을 모아 원준이 생일에 아이패드 한 대를 사줍시다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ekgp0598.github.io/ipad-funding/">
+<meta property="og:title" content="원준이에게 아이패드를 사주자">
+<meta property="og:description" content="자잘한 선물 사절! 만 원, 삼만 원을 모아 생일에 아이패드 한 대를 사줍시다.">
+<meta property="og:image" content="https://ekgp0598.github.io/ipad-funding/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --paper:#f4efe6; --ink:#17140f; --sub:#6b6459; --line:#17140f;
+    --hot:#ff4a1c; --hot-soft:#ffd9cc; --card:#fffdf8; --ok:#0f7a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.55;word-break:keep-all;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:0 20px 120px}
+  button,input{font:inherit;color:inherit}
+
+  /* 상단 */
+  .top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;
+    border-bottom:2px solid var(--line);font-size:13px;font-weight:700;letter-spacing:.02em}
+  .top .dday{background:var(--ink);color:var(--paper);padding:3px 10px;border-radius:99px}
+  .hero{padding:28px 0 8px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--hot);
+    border:2px solid var(--hot);padding:2px 8px;border-radius:4px;transform:rotate(-2deg);margin-bottom:14px}
+  h1{font-size:34px;line-height:1.18;font-weight:900;letter-spacing:-.03em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--hot-soft) 62%)}
+  .lede{margin-top:12px;color:var(--sub);font-size:15px}
+
+  /* 아이패드 게이지 */
+  .stage{margin:28px 0 0;display:flex;flex-direction:column;align-items:center}
+  .ipad{position:relative;width:230px;aspect-ratio:3/4;background:var(--ink);border-radius:22px;padding:11px;
+    box-shadow:8px 8px 0 rgba(23,20,15,.14);transition:transform .2s}
+  .ipad.shake{animation:shake .5s}
+  @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg) scale(1.03)}50%{transform:rotate(3deg) scale(1.05)}80%{transform:rotate(-2deg) scale(1.02)}}
+  .ipad::before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#444}
+  .screen{position:relative;width:100%;height:100%;background:#2a2620;border-radius:12px;overflow:hidden}
+  .fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:var(--hot);
+    transition:height 1.6s cubic-bezier(.2,.9,.2,1)}
+  .fill::before{content:"";position:absolute;left:-50%;top:-9px;width:200%;height:18px;
+    background:radial-gradient(circle at 10px 0,transparent 9px,var(--hot) 10px) 0 0/20px 18px repeat-x;
+    transform:rotate(180deg);animation:wave 2.4s linear infinite}
+  @keyframes wave{to{translate:20px 0}}
+  .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+    font-weight:900;font-size:54px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .pct small{font-size:13px;font-weight:700;letter-spacing:0;opacity:.85;margin-top:-4px}
+  .money{margin-top:22px;text-align:center}
+  .money .now{font-size:40px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .money .now.pop{animation:pop .25s}
+  @keyframes pop{50%{transform:scale(1.12);color:var(--hot)}}
+  .money .goal{color:var(--sub);font-size:15px;font-weight:600}
+  .status{margin-top:10px;display:inline-block;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);padding:5px 12px;border-radius:99px}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin:24px 0 0;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+  .stats div{padding:12px 6px;text-align:center}
+  .stats div+div{border-left:2px solid var(--line)}
+  .stats b{display:block;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+  .stats span{font-size:12px;color:var(--sub);font-weight:600}
+
+  section{margin-top:44px}
+  h2{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  h2 i{font-style:normal;font-size:12px;font-weight:800;background:var(--ink);color:var(--paper);width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+  .story p{font-size:15px;margin-bottom:10px}
+  .story p b{background:linear-gradient(transparent 62%,var(--hot-soft) 62%)}
+
+  /* 리워드 */
+  .tier{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .tier .amt{flex:none;width:76px;font-weight:900;font-size:17px;color:var(--hot);font-variant-numeric:tabular-nums}
+  .tier strong{display:block;font-size:15px}
+  .tier p{font-size:13px;color:var(--sub)}
+
+  /* 후원 */
+  .cta{display:block;width:100%;border:2px solid var(--line);background:var(--hot);color:#fff;font-weight:900;font-size:18px;
+    padding:16px;border-radius:14px;cursor:pointer;box-shadow:4px 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+  .cta:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+  .cta:disabled{background:#cfc8bb;color:#8b8478;box-shadow:none;cursor:not-allowed}
+  .cta.dark{background:var(--ink)}
+  .step{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+  .step h3{font-size:16px;font-weight:800;margin-bottom:4px}
+  .step > p{font-size:13px;color:var(--sub);margin-bottom:14px}
+  .step.locked{opacity:.55}
+  .step.locked .body{display:none}
+  .step .lockmsg{display:none;font-size:14px;font-weight:700}
+  .step.locked .lockmsg{display:block}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input[type=text],input[type=number]{width:100%;border:2px solid var(--line);border-radius:10px;padding:12px;background:#fff;font-size:16px}
+  input:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer}
+  .chips button.on{background:var(--ink);color:var(--paper)}
+  .err{color:#c22d0a;font-size:13px;font-weight:700;margin-top:10px;min-height:1.2em}
+  .step .cta{margin-top:6px}
+
+  /* 명단 */
+  .list{list-style:none}
+  .list li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:13px 0;border-bottom:1px dashed #b9b1a3}
+  .list li.new{animation:slidein .6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-14px);background:var(--hot-soft)}}
+  .list .rank{font-weight:900;color:var(--sub);font-size:14px;padding-top:1px}
+  .list li:nth-child(1) .rank{color:var(--hot)}
+  .list .who{font-weight:800;font-size:15px}
+  .list .msg{font-size:13px;color:var(--sub)}
+  .list .amt{font-weight:900;font-variant-numeric:tabular-nums}
+  .empty{color:var(--sub);font-size:14px;padding:18px 0;text-align:center}
+
+  details{border-bottom:1px dashed #b9b1a3;padding:13px 0}
+  summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none}
+  summary::before{content:"Q. ";color:var(--hot)}
+  details p{margin-top:8px;font-size:14px;color:var(--sub)}
+  footer{margin-top:48px;font-size:12px;color:var(--sub);text-align:center}
+
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,var(--paper) 30%)}
+  .bar .cta{max-width:440px;margin:0 auto}
+  .toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);background:var(--ink);color:var(--paper);
+    padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;transition:transform .3s;z-index:20;max-width:90vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:15}
+  .combo{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);z-index:16;pointer-events:none;
+    font-size:44px;font-weight:900;color:var(--hot);-webkit-text-stroke:2px var(--ink);letter-spacing:-.03em;white-space:nowrap}
+  .combo.go{animation:combo 1.5s forwards}
+  @keyframes combo{0%{transform:translate(-50%,-50%) scale(0) rotate(-12deg)}18%{transform:translate(-50%,-50%) scale(1.25) rotate(-6deg)}30%{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}80%{opacity:1}100%{transform:translate(-50%,-90%) scale(1) rotate(-6deg);opacity:0}}
+
+  /* ───── 알록달록 파티 테마 ───── */
+  :root{
+    --paper:#fff6e4; --ink:#1d1a3a; --sub:#5d5878; --line:#1d1a3a; --card:#fffdf6; --cream:#fffdf6;
+    --pink:#ff4f9a; --pink-soft:#ffb7d5; --yellow:#ffd23f; --mint:#3ed6b5; --blue:#4d8bff; --blue-soft:#b3ceff;
+    --orange:#ff8a3d; --orange-soft:#ffc39e; --hot:var(--pink); --hot-soft:var(--yellow);
+  }
+  body{background-color:var(--paper);background-image:
+    radial-gradient(circle,var(--pink) 3px,transparent 3.5px),radial-gradient(circle,var(--mint) 3px,transparent 3.5px),
+    radial-gradient(circle,var(--blue) 2.5px,transparent 3px),radial-gradient(circle,var(--orange) 2.5px,transparent 3px);
+    background-size:290px 290px,350px 350px,250px 250px,330px 330px;background-position:20px 40px,110px 130px,70px 10px,150px 80px}
+  .top .dday{background:var(--pink);color:var(--cream);border:2px solid var(--ink)}
+  .hero{position:relative;overflow:hidden;margin:0 -20px;padding:34px 20px 30px;background:var(--yellow);border-bottom:2px solid var(--ink)}
+  .hero > *{position:relative;z-index:1}
+  .tag{background:var(--cream);color:var(--ink);border-color:var(--ink);transform:rotate(-3deg)}
+  h1{font-size:38px}
+  h1 em{display:inline-block;background:var(--pink);color:var(--cream);padding:0 8px 2px;border:2px solid var(--ink);border-radius:10px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+  .lede{color:var(--ink);max-width:19em}
+  .sh{position:absolute!important;z-index:0!important;border:2px solid var(--ink)}
+  .sh.a{width:54px;height:54px;border-radius:50%;background:var(--mint);right:18px;top:20px}
+  .sh.b{width:30px;height:30px;background:var(--blue);right:74px;top:74px;transform:rotate(18deg)}
+  .sh.c{width:90px;height:90px;border-radius:50%;background:var(--orange);right:-34px;bottom:-30px}
+  .sh.d{width:18px;height:18px;border-radius:50%;background:var(--cream);right:104px;top:26px}
+  .sh.e{width:44px;height:14px;border-radius:99px;background:var(--pink);right:58px;bottom:22px;transform:rotate(-24deg)}
+  @keyframes bob{50%{translate:0 -7px}}
+  .sh.a,.sh.e{animation:bob 3.2s ease-in-out infinite}.sh.b{animation:bob 4.1s ease-in-out infinite .6s}
+
+  .ipad{background:var(--blue);border:2px solid var(--ink);box-shadow:9px 9px 0 var(--ink);padding:12px}
+  .ipad::before{background:var(--ink)}
+  .screen{background:var(--ink);border:2px solid var(--ink)}
+  .fill{background:repeating-linear-gradient(180deg,var(--pink) 0 34px,var(--orange) 34px 68px,var(--yellow) 68px 102px,var(--mint) 102px 136px,var(--blue) 136px 170px)}
+  .pct{color:var(--cream);text-shadow:none;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+  .pct small{-webkit-text-stroke:4px var(--ink);opacity:1;margin-top:0}
+  .money .now.pop{animation:pop .25s}
+  .status{background:var(--mint);color:var(--ink);border:2px solid var(--ink)}
+  .stats{overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+  .stats div:nth-child(1){background:var(--yellow)}.stats div:nth-child(2){background:var(--pink-soft)}.stats div:nth-child(3){background:var(--blue-soft)}
+  .stats span{color:var(--ink)}
+
+  h2{font-size:23px}
+  h2 i{background:none;color:var(--pink);width:auto;height:auto;font-size:23px;font-weight:900;display:inline}
+  h2 i::before{content:"0"}
+  .story p b{background:linear-gradient(transparent 58%,var(--yellow) 58%)}
+  .story p:nth-of-type(2) b{background:linear-gradient(transparent 58%,var(--pink-soft) 58%)}
+
+  .tier{box-shadow:4px 4px 0 var(--ink);margin-bottom:14px;align-items:center}
+  .tier:nth-of-type(odd){transform:rotate(-.7deg)}.tier:nth-of-type(even){transform:rotate(.7deg)}
+  .tier:nth-of-type(1){background:var(--yellow)}.tier:nth-of-type(2){background:var(--mint)}.tier:nth-of-type(3){background:var(--pink-soft)}
+  .tier:nth-of-type(4){background:var(--blue-soft)}.tier:nth-of-type(5){background:var(--orange-soft)}
+  .tier .amt{width:70px;text-align:center;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:4px 0;font-size:15px}
+  .tier p{color:#3b3660}
+
+  .cta{color:var(--cream);background:var(--pink)}
+  .cta.dark{background:var(--blue)}
+  .cta:disabled{background:#d9d2c4;color:#857f93}
+  .step{box-shadow:4px 4px 0 var(--ink)}
+  .step.locked{opacity:1;background:#efe6d3;box-shadow:none;border-style:dashed}
+  input[type=text],input[type=number],.chips button{background:var(--cream)}
+  .chips button.on{background:var(--yellow);color:var(--ink)}
+  .list li:nth-child(1) .rank{color:var(--pink)}.list li:nth-child(2) .rank{color:var(--orange)}.list li:nth-child(3) .rank{color:var(--blue)}
+  .list li:nth-child(1) .who::after{content:" 👑"}
+  .list li.new{animation:slidein .6s}
+  .list .amt{background:var(--yellow);border:2px solid var(--ink);border-radius:99px;padding:1px 10px;font-size:14px}
+  .list li:nth-child(3n+2) .amt{background:var(--mint)}.list li:nth-child(3n) .amt{background:var(--pink-soft)}
+  .combo{color:var(--yellow)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status"></div>
+<div class="combo" id="combo"></div>
+<canvas id="fx"></canvas>
+
+<div class="wrap">
+  <div class="top"><span>생일 펀딩 · 진행 중</span><span class="dday" id="dday"></span></div>
+
+  <div class="hero">
+    <span class="sh a"></span><span class="sh b"></span><span class="sh c"></span><span class="sh d"></span><span class="sh e"></span>
+    <span class="tag">자잘한 선물 사절</span>
+    <h1><span data-name></span>에게<br><em>아이패드</em>를 사주자</h1>
+    <p class="lede">95년생, 올해로 서른하나. 핸드크림 12개 받느니 아이패드 하나 받고 싶다는 본인의 강력한 요청으로 개설된 프로젝트입니다.</p>
+  </div>
+
+  <div class="stage">
+    <div class="ipad" id="ipad"><div class="screen">
+      <div class="fill" id="fill"></div>
+      <div class="pct"><span id="pct">0%</span><small>달성</small></div>
+    </div></div>
+    <div class="money">
+      <div class="now" id="now">0원</div>
+      <div class="goal">목표 <span id="goal"></span> · <span data-item></span></div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b id="cnt">0</b><span>후원자</span></div>
+    <div><b id="left">-</b><span>남은 금액</span></div>
+    <div><b id="top1">-</b><span>현재 1등</span></div>
+  </div>
+
+  <section class="story">
+    <h2><i>1</i>프로젝트 소개</h2>
+    <p>매년 생일마다 쌓이는 핸드크림, 디퓨저, 머그컵. 마음은 감사하지만 <b>서랍은 이미 만석</b>입니다.</p>
+    <p>그래서 올해는 그 마음을 한곳에 모으기로 했습니다. 여러분의 만 원, 삼만 원이 모여 <b>아이패드 한 대</b>가 됩니다.</p>
+    <p>용도는 자기계발입니다. (넷플릭스 시청은 자기계발에 포함됩니다.)</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>후원 리워드</h2>
+    <div class="tier"><div class="amt">5천원</div><div><strong>감사의 눈빛</strong><p>다음에 만나면 0.5초 더 쳐다봐 드립니다.</p></div></div>
+    <div class="tier"><div class="amt">1만원</div><div><strong>마음속 호명</strong><p>아이패드를 켤 때마다 후원자님 이름을 속으로 부릅니다. 확인은 불가합니다.</p></div></div>
+    <div class="tier"><div class="amt">3만원</div><div><strong>아이패드로 그린 초상화</strong><p>퀄리티 보장 불가. 환불 불가. 닮지 않을 수 있음.</p></div></div>
+    <div class="tier"><div class="amt">5만원</div><div><strong>명예 주주</strong><p>아이패드 1회 만져보기 권한. 손 씻고 오셔야 합니다.</p></div></div>
+    <div class="tier"><div class="amt">10만원</div><div><strong>평생 까방권</strong><p>1회 사용 시 소멸되므로 엄밀히는 평생이 아닙니다.</p></div></div>
+  </section>
+
+  <section id="fund">
+    <h2><i>3</i>후원하기</h2>
+    <div class="step">
+      <h3>① 먼저 송금</h3>
+      <p>버튼을 누르면 송금 화면이 열려요. 보내고 이 페이지로 돌아오세요.</p>
+      <button class="cta" id="sendBtn">송금하러 가기</button>
+    </div>
+    <div class="step locked" id="step2">
+      <h3>② 후원 인증</h3>
+      <p class="lockmsg">🔒 송금하러 가기를 먼저 눌러야 열려요.</p>
+      <div class="body">
+        <p style="font-size:13px;color:var(--sub)">보낸 금액을 적으면 게이지가 올라가요. 생일자가 입금 내역과 대조합니다.</p>
+        <form id="form" novalidate>
+          <label for="fName">이름 또는 별명</label>
+          <input type="text" id="fName" maxlength="12" autocomplete="off" placeholder="예: 고등학교 동창 민지">
+          <label for="fAmt">보낸 금액 (원)</label>
+          <div class="chips" id="chips">
+            <button type="button" data-v="5000">5천</button><button type="button" data-v="10000">1만</button>
+            <button type="button" data-v="30000">3만</button><button type="button" data-v="50000">5만</button>
+            <button type="button" data-v="100000">10만</button>
+          </div>
+          <input type="number" id="fAmt" inputmode="numeric" min="1000" step="1000" placeholder="직접 입력" style="margin-top:8px">
+          <label for="fMsg">한마디 (선택)</label>
+          <input type="text" id="fMsg" maxlength="40" autocomplete="off" placeholder="예: 넷플릭스만 보지 마라">
+          <div class="err" id="err" aria-live="polite"></div>
+          <button class="cta dark" id="submitBtn" type="submit">인증하고 게이지 올리기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>후원자 명단</h2>
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty" hidden>아직 후원자가 없어요. 1등 자리가 비어 있습니다.</div>
+  </section>
+
+  <section>
+    <h2><i>5</i>자주 묻는 질문</h2>
+    <details><summary>왜 제가 사줘야 하죠?</summary><p>어차피 선물 뭐 살지 고민하실 거잖아요. 그 고민을 없애드리는 서비스입니다.</p></details>
+    <details><summary>목표 금액을 못 채우면요?</summary><p>모인 만큼에 본인 돈을 보태서 삽니다. 눈물과 함께.</p></details>
+    <details><summary>초과 달성되면요?</summary><p>애플펜슬로 넘어갑니다. 그다음은 키보드. 이 프로젝트에 끝은 없습니다.</p></details>
+    <details><summary>진짜 넷플릭스만 볼 거 아닌가요?</summary><p>답변을 거부합니다.</p></details>
+    <details><summary>송금 안 하고 인증만 하면요?</summary><p>생일자가 입금 내역과 대조합니다. 걸리면 명단에서 삭제되고 단톡방에 공개됩니다.</p></details>
+  </section>
+
+  <footer>본 프로젝트는 <span data-name></span>의 사리사욕으로 운영됩니다.</footer>
+</div>
+
+<div class="bar"><button class="cta" id="barBtn">후원하기</button></div>
+
+<script>
+/* ───────── 여기만 고치면 돼요 ───────── */
+const CONFIG = {
+  name: "원준이",                 // 생일자 이름
+  birthday: "2026-12-09",        // 생일 (YYYY-MM-DD)
+  item: "아이패드 에어 11",        // 받고 싶은 모델
+  goal: 1500000,                 // 목표 금액(원)
+  sendUrl: "https://qr.kakaopay.com/FUYNVWH0d",                  // 토스/카카오페이 송금 링크 (https://...)
+  apiUrl: "https://script.google.com/macros/s/AKfycbwOWQFL5X9y1tTRwa4iNf7eikCBAkUThd9-v_3oKUe4k1WFeC_d5lffhmKWW-QJyx5N2w/exec"                   // 후원 내역 저장소 주소. 비어 있으면 시안 모드(내 폰에만 저장)
+};
+/* ──────────────────────────────────── */
+
+const $ = id => document.getElementById(id);
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+const short = n => n >= 10000 ? (Math.round(n / 1000) / 10).toLocaleString("ko-KR") + "만" : n.toLocaleString("ko-KR");
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+const DEMO = !CONFIG.apiUrl;
+const SAMPLE = [
+  {name:"회사 동기 일동", amount:100000, msg:"보고서는 아이패드로 쓰는 거지?"},
+  {name:"고딩 친구 민지", amount:100000, msg:"까방권 받으러 왔다"},
+  {name:"사촌 언니", amount:70000, msg:"생일 축하해~"},
+  {name:"전 룸메", amount:50000, msg:"넷플릭스만 보지 마라"},
+  {name:"동아리 후배", amount:50000, msg:"선배 사랑해요 (만져보기 권한 주세요)"},
+  {name:"익명의 키다리", amount:30000, msg:"초상화 기대합니다"}
+];
+let pledges = [], shown = 0;
+
+document.querySelectorAll("[data-name]").forEach(e => e.textContent = CONFIG.name);
+document.querySelectorAll("[data-item]").forEach(e => e.textContent = CONFIG.item);
+document.title = CONFIG.name + " 아이패드 펀딩";
+$("goal").textContent = won(CONFIG.goal);
+(function(){
+  const d = Math.ceil((new Date(CONFIG.birthday + "T00:00:00") - new Date().setHours(0,0,0,0)) / 864e5);
+  $("dday").textContent = d > 0 ? "생일까지 D-" + d : d === 0 ? "오늘 생일!" : "생일 지남 (그래도 받음)";
+})();
+
+/* ── 소리: 띠리리리 ── */
+let actx;
+function audio(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch(e){} return actx; }
+function beep(freq, dur, type, vol){
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = type || "square"; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || .05, a.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + dur);
+  o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dur);
+}
+function fanfare(){ [523,659,784,1047,1319].forEach((f,i) => setTimeout(() => beep(f,.28,"triangle",.09), i*110)); }
+
+/* ── 폭죽 ── */
+const fx = $("fx"), ctx = fx.getContext("2d"); let parts = [], raf;
+function sizeFx(){ fx.width = innerWidth; fx.height = innerHeight; } sizeFx(); addEventListener("resize", sizeFx);
+function confetti(n){
+  const cols = ["#ff4f9a","#ffd23f","#3ed6b5","#4d8bff","#ff8a3d","#1d1a3a"];
+  for (let i=0;i<n;i++) parts.push({x:innerWidth/2, y:innerHeight*.4, vx:(Math.random()-.5)*16, vy:-Math.random()*15-4,
+    s:Math.random()*8+5, r:Math.random()*6, c:cols[i%cols.length], life:130});
+  if (!raf) tick();
+}
+function tick(){
+  ctx.clearRect(0,0,fx.width,fx.height);
+  parts = parts.filter(p => p.life-- > 0 && p.y < fx.height+20);
+  parts.forEach(p => { p.vy += .45; p.x += p.vx; p.y += p.vy; p.r += .2;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore(); });
+  raf = parts.length ? requestAnimationFrame(tick) : null;
+}
+
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
+function combo(t){ const el = $("combo"); el.textContent = t; el.classList.remove("go"); void el.offsetWidth; el.classList.add("go"); }
+
+function statusText(p){
+  if (p >= 150) return "이쯤 되면 맥북 가자";
+  if (p >= 120) return "애플펜슬 확보. 다음 타깃은 매직 키보드";
+  if (p >= 100) return "달성! 욕심은 끝이 없고 다음은 애플펜슬";
+  if (p >= 95) return "여기서 멈추면 평생 놀림감";
+  if (p >= 80) return "거의 다 왔다. 케이스 색 고르는 중";
+  if (p >= 65) return "장바구니에 담아놓고 새로고침 중";
+  if (p >= 50) return "절반 넘음. 이제 못 무름";
+  if (p >= 40) return "원준이 표정 관리 실패 중";
+  if (p >= 30) return "원준이 슬슬 애플스토어 기웃거림";
+  if (p >= 20) return "사과 로고는 살 수 있음";
+  if (p >= 10) return "당근마켓 2015년형 아이패드 가능";
+  if (p >= 5) return "케이스부터 사고 본체를 기다리는 중";
+  if (p > 0) return "아이패드 닦는 천 정도는 삼";
+  return "아직 0원. 원준이 인간관계 점검 중";
+}
+
+/* ── 금액 카운트업 + 게이지 ── */
+function animateTo(total, loud){
+  const from = shown, diff = total - from; shown = total;
+  const pctOf = v => v > 0 ? Math.max(1, Math.floor(v / CONFIG.goal * 100)) : 0;
+  $("fill").style.height = Math.min(100, total / CONFIG.goal * 100) + "%";
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const dur = still || !diff ? 0 : loud ? 1900 : 1100, t0 = performance.now(); let lastBeep = 0;
+  (function step(t){
+    const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3), v = from + diff * e;
+    $("now").textContent = won(v); $("pct").textContent = pctOf(v) + "%";
+    if (loud && k < 1 && t - lastBeep > 55){ lastBeep = t; beep(420 + e * 1100, .06); $("now").classList.remove("pop"); void $("now").offsetWidth; $("now").classList.add("pop"); }
+    if (k < 1) return requestAnimationFrame(step);
+    $("now").textContent = won(total); $("pct").textContent = pctOf(total) + "%";
+    $("status").textContent = statusText(pctOf(total));
+    if (loud){ fanfare(); confetti(pctOf(total) >= 100 ? 220 : 90); $("ipad").classList.remove("shake"); void $("ipad").offsetWidth; $("ipad").classList.add("shake"); }
+  })(t0);
+}
+
+function render(loud, newKey){
+  const total = pledges.reduce((s,p) => s + p.amount, 0);
+  const sorted = pledges.slice().sort((a,b) => b.amount - a.amount);
+  const ul = $("list"); ul.textContent = "";
+  sorted.forEach((p,i) => {
+    const li = document.createElement("li"); if (p === newKey) li.className = "new";
+    const r = document.createElement("span"); r.className = "rank"; r.textContent = i + 1;
+    const mid = document.createElement("div");
+    const w = document.createElement("div"); w.className = "who"; w.textContent = p.name; mid.appendChild(w);
+    if (p.msg){ const m = document.createElement("div"); m.className = "msg"; m.textContent = p.msg; mid.appendChild(m); }
+    const a = document.createElement("span"); a.className = "amt"; a.textContent = won(p.amount);
+    li.append(r, mid, a); ul.appendChild(li);
+  });
+  $("empty").hidden = pledges.length > 0;
+  $("cnt").textContent = pledges.length + "명";
+  $("left").textContent = total >= CONFIG.goal ? "달성!" : short(CONFIG.goal - total);
+  $("top1").textContent = sorted[0] ? sorted[0].name : "-";
+  animateTo(total, loud);
+}
+
+function clean(rows){
+  return (Array.isArray(rows) ? rows : []).map(r => ({
+    name: String(r.name || "익명").slice(0,12), amount: Math.max(0, Math.floor(Number(r.amount) || 0)), msg: String(r.msg || "").slice(0,40)
+  })).filter(r => r.amount > 0);
+}
+async function load(){
+  if (DEMO){
+    let mine = []; try { mine = JSON.parse(store.get("demoPledges") || "[]"); } catch(e){}
+    pledges = clean(SAMPLE.concat(mine)); return render(false);
+  }
+  const seq = ++loadSeq, wasFirst = firstLoad; firstLoad = false;
+  try {
+    const res = await fetchT(CONFIG.apiUrl); const rows = clean(await res.json());
+    // 내 인증 애니메이션 중이거나, 인증 전에 출발한 오래된 응답이면 버린다
+    if (seq !== loadSeq || performance.now() < busyUntil) return;
+    pledges = rows; render(false);
+  } catch(e){
+    // 자동 새로고침 실패는 조용히 넘기고, 첫 로딩 실패만 알린다
+    if (wasFirst){ toast("후원 내역을 불러오지 못했어요. 새로고침해 주세요."); $("status").textContent = "후원 내역을 불러오지 못했어요"; }
+  }
+}
+let loadSeq = 0, firstLoad = true, busyUntil = 0;
+function fetchT(url, opt){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  return fetch(url, Object.assign({signal: c.signal}, opt)).finally(() => clearTimeout(t));
+}
+async function save(p){
+  if (DEMO){
+    let mine = []; try { mine = JSON.parse(store.get("demoPledges") || "[]"); } catch(e){}
+    mine.push(p); store.set("demoPledges", JSON.stringify(mine)); return;
+  }
+  const res = await fetchT(CONFIG.apiUrl, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(p)});
+  const out = await res.json(); if (!out || out.ok !== true) throw new Error("save failed");
+}
+
+/* ── 송금 → 인증 잠금 해제 ── */
+function unlock(){ $("step2").classList.remove("locked"); }
+if (store.get("sent") === "1") unlock();
+$("sendBtn").addEventListener("click", () => {
+  audio(); store.set("sent","1");
+  if (/^https:\/\//.test(CONFIG.sendUrl)) window.open(CONFIG.sendUrl, "_blank", "noopener");
+  else toast("시안이라 송금 링크가 아직 없어요. 인증은 열어둘게요.");
+  unlock();
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && store.get("sent") === "1" && !$("step2").classList.contains("locked") && !store.get("done")){
+    $("step2").scrollIntoView({behavior:"smooth", block:"center"}); toast("송금하셨나요? 이제 인증해 주세요!");
+  }
+});
+// 카카오톡 안에서 열면 송금 화면이 같은 창에 떠서, 뒤로 왔을 때도 인증을 안내한다
+addEventListener("pageshow", () => {
+  if (store.get("sent") === "1" && !store.get("done")) setTimeout(() => toast("송금하셨다면 아래에서 인증해 주세요!"), 900);
+});
+$("barBtn").addEventListener("click", () => { audio(); $("fund").scrollIntoView({behavior:"smooth"}); });
+
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("fAmt").value = b.dataset.v; syncChips();
+});
+$("fAmt").addEventListener("input", syncChips);
+let askedAgain = false;
+function resetAsk(){ if (askedAgain){ askedAgain = false; $("err").textContent = ""; $("submitBtn").textContent = "인증하고 게이지 올리기"; } }
+$("form").addEventListener("input", resetAsk);
+$("chips").addEventListener("click", resetAsk);
+function syncChips(){ document.querySelectorAll("#chips button").forEach(b => b.classList.toggle("on", b.dataset.v === $("fAmt").value)); }
+
+// 한글 조합 중 Enter로 잘못 제출되는 것 방지
+$("form").addEventListener("keydown", e => { if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault(); });
+$("form").addEventListener("submit", async e => {
+  e.preventDefault(); audio();
+  const name = $("fName").value.trim(), amount = Math.floor(Number($("fAmt").value)), msg = $("fMsg").value.trim();
+  if (!name) return $("err").textContent = "이름이나 별명을 적어주세요.";
+  if (!(amount >= 1000)) return $("err").textContent = "금액은 1,000원 이상으로 적어주세요.";
+  if (amount > 1000000) return $("err").textContent = "100만원 넘게 보내셨다고요? 생일자에게 직접 연락 주세요.";
+  const btn = $("submitBtn");
+  // 이미 인증한 사람이 또 인증하면 한 번 더 물어본다
+  if (store.get("done") === "1" && !askedAgain){
+    askedAgain = true;
+    $("err").textContent = "이미 한 번 인증하셨어요. 이번에도 " + won(amount) + " 또 송금한 거 맞나요?";
+    btn.textContent = "네, 또 송금했어요";
+    return;
+  }
+  askedAgain = false;
+  $("err").textContent = "";
+  btn.disabled = true; btn.textContent = "올리는 중…";
+  const p = {name, amount, msg};
+  try {
+    await save(p); store.set("done","1");
+    loadSeq++; busyUntil = performance.now() + 4000; setTimeout(load, 4500);
+    const before = pledges.reduce((s,x) => s + x.amount, 0);
+    pledges.push(p);
+    document.querySelector(".stage").scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(() => {
+      combo("+" + won(amount) + "!");
+      render(true, p);
+      if (before < CONFIG.goal && before + amount >= CONFIG.goal) setTimeout(() => combo("목표 달성!!"), 2300);
+    }, 500);
+    $("form").reset(); syncChips();
+  } catch(err){
+    // 저장은 됐는데 응답만 끊겼을 수 있으니 명단을 다시 읽어 보여준다
+    $("err").textContent = "저장 확인이 안 됐어요. 아래 명단에 내 이름이 없을 때만 다시 눌러주세요.";
+    load();
+  }
+  btn.disabled = false; btn.textContent = "인증하고 게이지 올리기";
+});
+
+load();
+if (!DEMO) setInterval(() => { if (!document.hidden) load(); }, 30000);
+</script>
+</body>
+</html>
